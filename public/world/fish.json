@@ -1,0 +1,143 @@
+{
+  "species": [
+    {
+      "id": "carp",
+      "jp": "鯉",
+      "ru": "Карп кои",
+      "minKg": 1.2,
+      "maxKg": 6.8,
+      "minCm": 38,
+      "maxCm": 78,
+      "rarity": "Обычная",
+      "zones": [
+        "mirror-lake",
+        "kirihama",
+        "lotus-pond"
+      ],
+      "time": "any",
+      "weather": "any",
+      "color": "#e06338"
+    },
+    {
+      "id": "crucian",
+      "jp": "鮒",
+      "ru": "Карась",
+      "minKg": 0.3,
+      "maxKg": 1.6,
+      "minCm": 18,
+      "maxCm": 34,
+      "rarity": "Обычная",
+      "zones": [
+        "kirihama",
+        "lotus-pond",
+        "mirror-lake"
+      ],
+      "time": "any",
+      "weather": "any",
+      "color": "#9ca88f"
+    },
+    {
+      "id": "ayu",
+      "jp": "鮎",
+      "ru": "Аю (сладководная)",
+      "minKg": 0.15,
+      "maxKg": 0.65,
+      "minCm": 16,
+      "maxCm": 29,
+      "rarity": "Частая",
+      "zones": [
+        "maple-gorge",
+        "waterfall",
+        "sakura"
+      ],
+      "time": "day",
+      "weather": "clear",
+      "color": "#8fb49e"
+    },
+    {
+      "id": "iwana",
+      "jp": "岩魚",
+      "ru": "Ивана",
+      "minKg": 0.4,
+      "maxKg": 2.1,
+      "minCm": 24,
+      "maxCm": 48,
+      "rarity": "Редкая",
+      "zones": [
+        "waterfall",
+        "maple-gorge"
+      ],
+      "time": "dawn",
+      "weather": "mist",
+      "color": "#6b7e86"
+    },
+    {
+      "id": "yamame",
+      "jp": "山女魚",
+      "ru": "Ямамэ",
+      "minKg": 0.35,
+      "maxKg": 1.9,
+      "minCm": 22,
+      "maxCm": 42,
+      "rarity": "Редкая",
+      "zones": [
+        "sakura",
+        "maple-gorge"
+      ],
+      "time": "dusk",
+      "weather": "any",
+      "color": "#c48f85"
+    },
+    {
+      "id": "eel",
+      "jp": "鰻",
+      "ru": "Японский угорь",
+      "minKg": 0.7,
+      "maxKg": 3.4,
+      "minCm": 48,
+      "maxCm": 92,
+      "rarity": "Редкая",
+      "zones": [
+        "lotus-pond",
+        "forgotten-pier"
+      ],
+      "time": "night",
+      "weather": "rain",
+      "color": "#394542"
+    },
+    {
+      "id": "catfish",
+      "jp": "鯰",
+      "ru": "Сом",
+      "minKg": 2.4,
+      "maxKg": 9.8,
+      "minCm": 55,
+      "maxCm": 112,
+      "rarity": "Редкая",
+      "zones": [
+        "forgotten-pier",
+        "mirror-lake"
+      ],
+      "time": "night",
+      "weather": "any",
+      "color": "#4c524b"
+    },
+    {
+      "id": "guardian",
+      "jp": "湖主",
+      "ru": "Хозяин туманного озера",
+      "minKg": 11,
+      "maxKg": 18.5,
+      "minCm": 118,
+      "maxCm": 158,
+      "rarity": "Легендарная",
+      "zones": [
+        "mirror-lake",
+        "forgotten-pier"
+      ],
+      "time": "dawn",
+      "weather": "mist",
+      "color": "#f2c86b"
+    }
+  ]
+}

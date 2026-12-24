@@ -30,7 +30,7 @@
     "enabled": true,
     "near": 22,
     "far": 220,
-    "density": 0.0095,
+    "density": 0.0052,
     "heightFalloff": 0.045,
     "dawnColor": "#cfdbe6",
     "dayColor": "#b8cad6",

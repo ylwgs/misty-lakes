@@ -33,31 +33,66 @@
         </div>
       </div>
 
-      <!-- Минимальная верхняя панель -->
+      <!-- Главное меню поверх живого вида на озеро -->
+      <div id="main-menu" class="menu-overlay hidden">
+        <div class="paper-card menu-card">
+          <div class="jp-title">霧の湖</div>
+          <h1 class="ru-title">Странник туманных озёр</h1>
+          <p class="menu-sub">Созерцательный открытый мир · рыболовство и лодки</p>
+          <div class="menu-buttons">
+            <button id="btn-play" class="menu-btn primary" type="button">Продолжить</button>
+            <button id="btn-new-game" class="menu-btn" type="button">Новый путь</button>
+            <button id="btn-open-map" class="menu-btn" type="button">Карта и места</button>
+            <button id="btn-open-journal" class="menu-btn" type="button">Журнал улова</button>
+            <button id="btn-open-album" class="menu-btn" type="button">Альбом</button>
+            <button id="btn-open-settings" class="menu-btn" type="button">Настройки</button>
+            <button id="btn-reset-trail" class="menu-btn subtle" type="button">Вернуться на тропу</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Верхний минимальный HUD -->
       <header id="hud-top" class="hud-top hidden">
         <div class="place-badge">
-          <span class="place-jp">霧の湖</span>
-          <span class="place-ru">Этап 0 · Тестовый причал</span>
+          <span id="hud-place-jp" class="place-jp">霧浜</span>
+          <span id="hud-place-ru" class="place-ru">Деревня Кирихама · 06:12</span>
         </div>
         <div class="hud-top-actions">
-          <button id="btn-toggle-touch" class="icon-btn" type="button" title="Переключить сенсорное управление">
-            Сенсор
-          </button>
-          <button id="btn-toggle-stats" class="icon-btn" type="button" title="Статистика (F3)">
-            F3
-          </button>
+          <button id="btn-hud-map" class="icon-btn" type="button" title="Карта (M)">Карта</button>
+          <button id="btn-hud-photo" class="icon-btn" type="button" title="Фото (P)">Фото</button>
+          <button id="btn-toggle-touch" class="icon-btn" type="button" title="Сенсорное управление">Сенсор</button>
+          <button id="btn-toggle-stats" class="icon-btn" type="button" title="Статистика (F3)">F3</button>
+          <button id="btn-hud-menu" class="icon-btn" type="button" title="Меню (Esc)">Меню</button>
         </div>
       </header>
 
-      <!-- Подсказка для ПК (исчезает в созерцании или на телефоне) -->
-      <div id="desktop-hint" class="desktop-hint hidden">
-        Клик по сцене — обзор мышью · WASD — шаг · Shift — быстрее · Q — пригнуться · C — созерцание · F3 — FPS
+      <!-- Баннер открытия новой локации -->
+      <div id="location-banner" class="location-banner hidden">
+        <div id="loc-jp" class="loc-jp">鏡湖</div>
+        <div id="loc-ru" class="loc-ru">Зеркальное озеро</div>
+        <div id="loc-line" class="loc-line"></div>
       </div>
 
-      <!-- Состояние действия (лёгкий тост) -->
+      <!-- Контекстная подсказка рядом с объектом -->
+      <div id="interact-prompt" class="interact-prompt hidden"></div>
+
+      <!-- Полоска вываживания -->
+      <div id="fishing-bar" class="fishing-bar hidden">
+        <div class="fishing-bar-label">Вываживание · жмите R / E</div>
+        <div class="fishing-track">
+          <div id="fishing-progress" class="fishing-fill"></div>
+        </div>
+      </div>
+
+      <!-- Тост -->
       <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-      <!-- Оверлей статистики F3 -->
+      <!-- Подсказка для ПК -->
+      <div id="desktop-hint" class="desktop-hint hidden">
+        WASD — шаг · E — действие/лодка · R — удочка · F — свет · C — вид · M — карта · P — фото · F3/F4 — отладка
+      </div>
+
+      <!-- Статистика F3 -->
       <aside id="stats-panel" class="stats-panel hidden" aria-label="Производительность">
         <div><span>FPS:</span> <strong id="stat-fps">--</strong></div>
         <div><span>Кадр:</span> <strong id="stat-ms">-- ms</strong></div>
@@ -67,51 +102,88 @@
         <div><span>Ввод:</span> <strong id="stat-input">--</strong></div>
       </aside>
 
+      <!-- Панель настроек мира F4 -->
+      <aside id="tuner-panel" class="drawer-panel hidden">
+        <div class="drawer-head">
+          <strong>Настройка мира (F4)</strong>
+          <button id="btn-close-tuner" class="mini-close" type="button">✕</button>
+        </div>
+        <label>Час суток: <span id="lbl-tune-hour">6.2</span>
+          <input id="inp-tune-hour" type="range" min="0" max="24" step="0.1" value="6.2" />
+        </label>
+        <label>Туман: <span id="lbl-tune-fog">1.0</span>
+          <input id="inp-tune-fog" type="range" min="0.2" max="2.4" step="0.05" value="1.0" />
+        </label>
+        <label>Ветер: <span id="lbl-tune-wind">0.65</span>
+          <input id="inp-tune-wind" type="range" min="0" max="2.0" step="0.05" value="0.65" />
+        </label>
+        <label>Погода:
+          <select id="inp-tune-weather">
+            <option value="clear">Ясно</option>
+            <option value="mist" selected>Туман</option>
+            <option value="rain">Дождь</option>
+          </select>
+        </label>
+      </aside>
+
+      <!-- Фоторежим -->
+      <div id="photo-panel" class="photo-panel hidden">
+        <div class="photo-controls">
+          <label>Час <input id="inp-photo-hour" type="range" min="0" max="24" step="0.1" /></label>
+          <label>Туман <input id="inp-photo-fog" type="range" min="0.2" max="2.4" step="0.05" /></label>
+          <label>FOV <input id="inp-photo-fov" type="range" min="40" max="90" step="1" /></label>
+          <button id="btn-photo-snap" class="icon-btn active" type="button">Снимок PNG</button>
+          <button id="btn-photo-close" class="icon-btn" type="button">Выйти</button>
+        </div>
+      </div>
+
+      <!-- Модальное окно: Карта / Журнал / Настройки / Альбом / Улов -->
+      <div id="modal-backdrop" class="modal-backdrop hidden">
+        <div class="paper-card modal-card">
+          <div class="modal-header">
+            <h2 id="modal-title">Карта долины</h2>
+            <button id="btn-modal-close" class="mini-close dark" type="button">✕</button>
+          </div>
+          <div id="modal-body" class="modal-body"></div>
+        </div>
+      </div>
+
       <!-- Сенсорное управление для телефона -->
       <div id="touch-controls" class="touch-controls hidden" aria-hidden="true">
         <div id="look-zone" class="look-zone"></div>
 
-        <!-- Джойстик слева -->
         <div id="joystick-zone" class="joystick-zone">
           <div id="joystick-base" class="joystick-base">
             <div id="joystick-thumb" class="joystick-thumb"></div>
           </div>
         </div>
 
-        <!-- Крупные кнопки действий справа -->
         <div class="action-cluster">
           <div class="action-row secondary-row">
-            <button id="btn-touch-crouch" class="touch-btn small" type="button" data-action="crouch" aria-label="Пригнуться">
-              <span>Q</span>
-              <small>Тихо</small>
+            <button id="btn-touch-crouch" class="touch-btn small" type="button" data-action="crouch">
+              <span>Q</span><small>Тихо</small>
             </button>
-            <button id="btn-touch-contemplate" class="touch-btn small" type="button" data-action="contemplate" aria-label="Созерцание">
-              <span>C</span>
-              <small>Вид</small>
+            <button id="btn-touch-contemplate" class="touch-btn small" type="button" data-action="contemplate">
+              <span>C</span><small>Вид</small>
             </button>
-            <button id="btn-touch-lantern" class="touch-btn small" type="button" data-action="lantern" aria-label="Фонарь">
-              <span>F</span>
-              <small>Свет</small>
+            <button id="btn-touch-lantern" class="touch-btn small" type="button" data-action="lantern">
+              <span>F</span><small>Свет</small>
             </button>
           </div>
           <div class="action-row primary-row">
-            <button id="btn-touch-sprint" class="touch-btn medium" type="button" data-action="sprint" aria-label="Быстрее">
-              <span>»</span>
-              <small>Бег</small>
+            <button id="btn-touch-sprint" class="touch-btn medium" type="button" data-action="sprint">
+              <span>»</span><small>Бег</small>
             </button>
-            <button id="btn-touch-rod" class="touch-btn medium" type="button" data-action="rod" aria-label="Удочка">
-              <span>R</span>
-              <small>Удочка</small>
+            <button id="btn-touch-rod" class="touch-btn medium" type="button" data-action="rod">
+              <span>R</span><small>Удочка</small>
             </button>
-            <button id="btn-touch-interact" class="touch-btn large primary" type="button" data-action="interact" aria-label="Действие">
-              <span>E</span>
-              <small>Действ.</small>
+            <button id="btn-touch-interact" class="touch-btn large primary" type="button" data-action="interact">
+              <span>E</span><small>Действ.</small>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Кнопка выхода из режима созерцания (удобна и на телефоне) -->
       <button id="btn-exit-contemplate" class="exit-contemplate hidden" type="button">
         Выйти из созерцания
       </button>

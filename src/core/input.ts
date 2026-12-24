@@ -6,7 +6,11 @@ export type ActionName =
   | 'lantern'
   | 'crouch'
   | 'sprint'
-  | 'contemplate';
+  | 'contemplate'
+  | 'map'
+  | 'photo'
+  | 'menu'
+  | 'tune';
 
 export interface InputState {
   moveX: number; // -1 (left) .. 1 (right)
@@ -203,6 +207,15 @@ export class InputSystem {
         this.onToggleStats();
         return;
       }
+      if (e.code === 'F4') {
+        e.preventDefault();
+        this.onAction('tune');
+        return;
+      }
+      if (e.code === 'Escape') {
+        this.onAction('menu');
+        return;
+      }
 
       if (e.repeat) return;
       this.keys.add(e.code);
@@ -211,6 +224,8 @@ export class InputSystem {
       else if (e.code === 'KeyR') this.onAction('rod');
       else if (e.code === 'KeyF') this.onAction('lantern');
       else if (e.code === 'KeyC') this.onAction('contemplate');
+      else if (e.code === 'KeyM') this.onAction('map');
+      else if (e.code === 'KeyP') this.onAction('photo');
     });
 
     window.addEventListener('keyup', (e) => {
