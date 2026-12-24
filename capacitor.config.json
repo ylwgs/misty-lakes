@@ -1,0 +1,12 @@
+{
+  "appId": "com.ylwgs.mistylakes",
+  "appName": "Странник туманных озёр",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#1d2a3d"
+  }
+}

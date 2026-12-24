@@ -1,0 +1,46 @@
+{
+  "name": "misty-lakes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Странник туманных озёр (霧の湖) — созерцательный открытый мир в японском стиле",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "electron:build": "npm run build && electron-builder --win portable --publish never",
+    "cap:sync": "npm run build && npx cap sync android"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.5"
+  },
+  "build": {
+    "appId": "com.ylwgs.mistylakes",
+    "productName": "Странник туманных озёр",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "MistyLakes-${version}-portable.exe"
+    }
+  }
+}

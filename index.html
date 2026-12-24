@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1d2a3d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d2a3d'/%3E%3Cpath d='M10 18h44v5H10zm6 9h32v4H16zm3-4h6v29h-6zm20 0h6v29h-6z' fill='%23c93b2b'/%3E%3C/svg%3E"
+    />
+    <title>Странник туманных озёр · 霧の湖</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Странник туманных озёр"></canvas>
+
+      <!-- Экран загрузки -->
+      <div id="loading-screen" class="overlay-screen">
+        <div class="paper-card loading-card">
+          <div class="jp-title">霧の湖</div>
+          <h1 class="ru-title">Странник туманных озёр</h1>
+          <div class="loading-bar-track">
+            <div id="loading-bar-fill" class="loading-bar-fill"></div>
+          </div>
+          <p id="loading-status" class="loading-status">Пробуждается утренний туман…</p>
+        </div>
+      </div>
+
+      <!-- Минимальная верхняя панель -->
+      <header id="hud-top" class="hud-top hidden">
+        <div class="place-badge">
+          <span class="place-jp">霧の湖</span>
+          <span class="place-ru">Этап 0 · Тестовый причал</span>
+        </div>
+        <div class="hud-top-actions">
+          <button id="btn-toggle-touch" class="icon-btn" type="button" title="Переключить сенсорное управление">
+            Сенсор
+          </button>
+          <button id="btn-toggle-stats" class="icon-btn" type="button" title="Статистика (F3)">
+            F3
+          </button>
+        </div>
+      </header>
+
+      <!-- Подсказка для ПК (исчезает в созерцании или на телефоне) -->
+      <div id="desktop-hint" class="desktop-hint hidden">
+        Клик по сцене — обзор мышью · WASD — шаг · Shift — быстрее · Q — пригнуться · C — созерцание · F3 — FPS
+      </div>
+
+      <!-- Состояние действия (лёгкий тост) -->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Оверлей статистики F3 -->
+      <aside id="stats-panel" class="stats-panel hidden" aria-label="Производительность">
+        <div><span>FPS:</span> <strong id="stat-fps">--</strong></div>
+        <div><span>Кадр:</span> <strong id="stat-ms">-- ms</strong></div>
+        <div><span>Draw calls:</span> <strong id="stat-calls">--</strong></div>
+        <div><span>Треуг.:</span> <strong id="stat-tris">--</strong></div>
+        <div><span>Режим:</span> <strong id="stat-mode">--</strong></div>
+        <div><span>Ввод:</span> <strong id="stat-input">--</strong></div>
+      </aside>
+
+      <!-- Сенсорное управление для телефона -->
+      <div id="touch-controls" class="touch-controls hidden" aria-hidden="true">
+        <div id="look-zone" class="look-zone"></div>
+
+        <!-- Джойстик слева -->
+        <div id="joystick-zone" class="joystick-zone">
+          <div id="joystick-base" class="joystick-base">
+            <div id="joystick-thumb" class="joystick-thumb"></div>
+          </div>
+        </div>
+
+        <!-- Крупные кнопки действий справа -->
+        <div class="action-cluster">
+          <div class="action-row secondary-row">
+            <button id="btn-touch-crouch" class="touch-btn small" type="button" data-action="crouch" aria-label="Пригнуться">
+              <span>Q</span>
+              <small>Тихо</small>
+            </button>
+            <button id="btn-touch-contemplate" class="touch-btn small" type="button" data-action="contemplate" aria-label="Созерцание">
+              <span>C</span>
+              <small>Вид</small>
+            </button>
+            <button id="btn-touch-lantern" class="touch-btn small" type="button" data-action="lantern" aria-label="Фонарь">
+              <span>F</span>
+              <small>Свет</small>
+            </button>
+          </div>
+          <div class="action-row primary-row">
+            <button id="btn-touch-sprint" class="touch-btn medium" type="button" data-action="sprint" aria-label="Быстрее">
+              <span>»</span>
+              <small>Бег</small>
+            </button>
+            <button id="btn-touch-rod" class="touch-btn medium" type="button" data-action="rod" aria-label="Удочка">
+              <span>R</span>
+              <small>Удочка</small>
+            </button>
+            <button id="btn-touch-interact" class="touch-btn large primary" type="button" data-action="interact" aria-label="Действие">
+              <span>E</span>
+              <small>Действ.</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Кнопка выхода из режима созерцания (удобна и на телефоне) -->
+      <button id="btn-exit-contemplate" class="exit-contemplate hidden" type="button">
+        Выйти из созерцания
+      </button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
